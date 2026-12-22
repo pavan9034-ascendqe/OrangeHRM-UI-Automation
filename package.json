@@ -1,0 +1,27 @@
+{
+  "name": "orangehrm-ui-automation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "UI automation for the OrangeHRM 5 open-source demo (Playwright + TypeScript, Page Object Model)",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:pim": "playwright test tests/pim",
+    "test:admin": "playwright test tests/admin",
+    "test:leave": "playwright test tests/leave",
+    "test:recruitment": "playwright test tests/recruitment",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report reports/html",
+    "typecheck": "tsc --noEmit",
+    "install:browsers": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.8",
+    "dotenv": "^18.0.10",
+    "typescript": "^5.9.3"
+  }
+}

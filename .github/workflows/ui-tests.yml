@@ -1,0 +1,31 @@
+name: UI tests (OrangeHRM demo)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 3 * * 1-5' # 09:00 IST on weekdays
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ORANGEHRM_USERNAME: ${{ secrets.ORANGEHRM_USERNAME }}
+      ORANGEHRM_PASSWORD: ${{ secrets.ORANGEHRM_PASSWORD }}
+      HEADLESS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run typecheck
+      - run: npx playwright test
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-report, path: reports/html, retention-days: 14 }
+      - name: Upload failure artifacts
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: playwright-artifacts, path: reports/artifacts, retention-days: 7 }
