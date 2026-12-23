@@ -2,6 +2,7 @@ import { test as base, expect } from '@playwright/test';
 import { ROUTES } from '../constants/routes';
 import { JobTitlesPage } from '../pages/admin/JobTitlesPage';
 import { LocationsPage } from '../pages/admin/LocationsPage';
+import { SkillsPage } from '../pages/admin/SkillsPage';
 import { AssignLeavePage, EntitlementsPage, LeaveListPage, LeaveTypesPage } from '../pages/leave/LeavePages';
 import { AddEmployeePage } from '../pages/pim/AddEmployeePage';
 import { EmployeeListPage } from '../pages/pim/EmployeeListPage';
@@ -23,6 +24,7 @@ interface Fixtures {
   profile: EmployeeProfilePage;
   jobTitles: JobTitlesPage;
   locations: LocationsPage;
+  skills: SkillsPage;
   leaveTypes: LeaveTypesPage;
   entitlements: EntitlementsPage;
   assignLeave: AssignLeavePage;
@@ -53,6 +55,7 @@ export const test = base.extend<Fixtures>({
   profile: async ({ page }, use) => use(new EmployeeProfilePage(page)),
   jobTitles: async ({ page }, use) => use(new JobTitlesPage(page)),
   locations: async ({ page }, use) => use(new LocationsPage(page)),
+  skills: async ({ page }, use) => use(new SkillsPage(page)),
   leaveTypes: async ({ page }, use) => use(new LeaveTypesPage(page)),
   entitlements: async ({ page }, use) => use(new EntitlementsPage(page)),
   assignLeave: async ({ page }, use) => use(new AssignLeavePage(page)),

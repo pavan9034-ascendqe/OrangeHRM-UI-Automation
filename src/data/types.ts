@@ -32,6 +32,11 @@ export interface LocationData {
   notes: string;
 }
 
+export interface SkillData {
+  name: string;
+  description: string;
+}
+
 export interface Vacancy {
   name: string;
   jobTitle: string;

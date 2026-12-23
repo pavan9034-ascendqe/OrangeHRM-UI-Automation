@@ -1,4 +1,5 @@
-import type { JobTitle, LocationData } from './types';
+import type { JobTitle, LocationData, SkillData } from './types';
+import { runStamp } from '../utils/text';
 
 /** ORG-UI-002 */
 export const JOB_TITLE: JobTitle = {
@@ -24,3 +25,20 @@ export const LOCATION: LocationData = {
 export const LOCATION_UPDATED_PHONE = '+91 80 4567 9999';
 /** A location name that this test never creates: the filter must find nothing. */
 export const LOCATION_NOT_EXISTING = 'AQE Mumbai';
+
+/** ORG-UI-009 */
+export const SKILL: SkillData = {
+  name: 'AQE Playwright Automation',
+  description: 'End-to-end UI and API testing with Playwright and TypeScript',
+};
+
+export function buildSkill(overrides: Partial<SkillData> = {}): SkillData {
+  return {
+    ...SKILL,
+    ...overrides,
+  };
+}
+
+export function uniqueSkillName(baseName: string): string {
+  return `${baseName} ${runStamp()}`;
+}
