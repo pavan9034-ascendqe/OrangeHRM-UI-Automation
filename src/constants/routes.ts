@@ -6,6 +6,8 @@ export const ROUTES = {
   personalDetails: /\/pim\/viewPersonalDetails\/empNumber\/\d+/,
   jobTitles: /\/admin\/viewJobTitleList/,
   locations: /\/admin\/viewLocations/,
+  skills: /\/admin\/viewSkills/,
+  addSkill: /\/admin\/saveSkills/,
   entitlements: /\/leave\/viewLeaveEntitlements/,
   leaveTypes: /\/leave\/leaveTypeList/,
   vacancyEdit: /\/recruitment\/addJobVacancy\/\d+/,
