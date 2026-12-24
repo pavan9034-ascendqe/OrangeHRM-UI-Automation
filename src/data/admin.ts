@@ -1,4 +1,4 @@
-import type { JobTitle, LocationData, SkillData } from './types';
+import type { JobTitle, LocationData, NewEmployee, SkillData } from './types';
 import { runStamp } from '../utils/text';
 
 /** ORG-UI-002 */
@@ -41,4 +41,28 @@ export function buildSkill(overrides: Partial<SkillData> = {}): SkillData {
 
 export function uniqueSkillName(baseName: string): string {
   return `${baseName} ${runStamp()}`;
+}
+
+/** ORG-UI-010 */
+export const DIRECTORY_JOB_TITLE = 'AQE Directory Analyst';
+export const DIRECTORY_EMPLOYEE: NewEmployee = {
+  firstName: 'Kavya',
+  lastName: 'Rao',
+  employeeId: 'AQE1010',
+};
+
+export function uniqueEmployeeId(baseId: string): string {
+  const stamp = runStamp().replace(/\D/g, '').slice(-4);
+  const prefix = baseId.slice(0, Math.max(1, 10 - stamp.length));
+  return `${prefix}${stamp}`.slice(0, 10);
+}
+
+export function buildDirectoryEmployee(overrides: Partial<NewEmployee> = {}): NewEmployee {
+  const employeeId = uniqueEmployeeId(overrides.employeeId ?? DIRECTORY_EMPLOYEE.employeeId);
+  return {
+    ...DIRECTORY_EMPLOYEE,
+    employeeId,
+    ...overrides,
+    employeeId: overrides.employeeId ? uniqueEmployeeId(overrides.employeeId) : employeeId,
+  };
 }

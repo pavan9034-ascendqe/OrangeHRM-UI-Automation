@@ -8,6 +8,7 @@ export const ROUTES = {
   locations: /\/admin\/viewLocations/,
   skills: /\/admin\/viewSkills/,
   addSkill: /\/admin\/saveSkills/,
+  directory: /\/directory\/viewDirectory/,
   entitlements: /\/leave\/viewLeaveEntitlements/,
   leaveTypes: /\/leave\/leaveTypeList/,
   vacancyEdit: /\/recruitment\/addJobVacancy\/\d+/,

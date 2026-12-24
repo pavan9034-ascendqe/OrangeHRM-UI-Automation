@@ -7,6 +7,7 @@ import { AssignLeavePage, EntitlementsPage, LeaveListPage, LeaveTypesPage } from
 import { AddEmployeePage } from '../pages/pim/AddEmployeePage';
 import { EmployeeListPage } from '../pages/pim/EmployeeListPage';
 import { EmployeeProfilePage } from '../pages/pim/EmployeeProfilePage';
+import { DirectoryPage } from '../pages/directory/DirectoryPage';
 import { CandidatesPage, VacanciesPage } from '../pages/recruitment/RecruitmentPages';
 import { OrangeHrmApi } from '../services/OrangeHrmApi';
 
@@ -22,6 +23,7 @@ interface Fixtures {
   employeeList: EmployeeListPage;
   addEmployee: AddEmployeePage;
   profile: EmployeeProfilePage;
+  directory: DirectoryPage;
   jobTitles: JobTitlesPage;
   locations: LocationsPage;
   skills: SkillsPage;
@@ -53,6 +55,7 @@ export const test = base.extend<Fixtures>({
   employeeList: async ({ page }, use) => use(new EmployeeListPage(page)),
   addEmployee: async ({ page }, use) => use(new AddEmployeePage(page)),
   profile: async ({ page }, use) => use(new EmployeeProfilePage(page)),
+  directory: async ({ page }, use) => use(new DirectoryPage(page)),
   jobTitles: async ({ page }, use) => use(new JobTitlesPage(page)),
   locations: async ({ page }, use) => use(new LocationsPage(page)),
   skills: async ({ page }, use) => use(new SkillsPage(page)),

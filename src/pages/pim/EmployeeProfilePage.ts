@@ -76,4 +76,11 @@ export class EmployeeProfilePage extends BasePage {
     await this.waitForFormLoaded();
   }
 
+  async assignJobTitle(jobTitle: string): Promise<void> {
+    await this.openTab('Job');
+    await this.mainForm.select('Job Title', jobTitle);
+    await this.mainForm.save();
+    await this.toast.expect(TOAST.updated);
+  }
+
 }
